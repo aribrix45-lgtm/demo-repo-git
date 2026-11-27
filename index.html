@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sweet Crumbs Bakery</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            background: #fffaf5;
+            color: #3d2b1f;
+        }
+
+        /* Navbar */
+        header {
+            background: #fff;
+            padding: 18px 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .logo {
+            font-size: 26px;
+            font-weight: bold;
+            color: #a0522d;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: #3d2b1f;
+            margin-left: 25px;
+            font-weight: 500;
+        }
+
+        nav a:hover {
+            color: #c77b45;
+        }
+
+        .cart {
+            background: #a0522d;
+            color: white;
+            padding: 10px 16px;
+            border-radius: 25px;
+            cursor: pointer;
+        }
+
+        /* Hero */
+        .hero {
+            min-height: 85vh;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 60px 8%;
+            background: linear-gradient(120deg, #fff2e2, #f7dfc7);
+            flex-wrap: wrap;
+        }
+
+        .hero-content {
+            flex: 1;
+            min-width: 300px;
+        }
+
+        .hero-content h1 {
+            font-size: 60px;
+            line-height: 1.2;
+            margin-bottom: 20px;
+            color: #713f26;
+        }
+
+        .hero-content p {
+            font-size: 18px;
+            margin-bottom: 30px;
+            color: #745744;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 14px 28px;
+            background: #a0522d;
+            color: white;
+            border: none;
+            border-radius: 30px;
+            text-decoration: none;
+            cursor: pointer;
+            font-size: 16px;
+            transition: 0.3s;
+        }
+
+        .btn:hover {
+            background: #713f26;
+            transform: translateY(-2px);
+        }
+
+        .hero-image {
+            flex: 1;
+            min-width: 280px;
+            text-align: center;
+            margin-top: 25px;
+        }
+
+        .hero-image img {
+            width: 100%;
+            max-width: 500px;
+            border-radius: 30px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.12);
+        }
+
+        /* Products */
+        .products {
+            padding: 80px 8%;
+            text-align: center;
+        }
+
+        .section-title {
+            font-size: 40px;
+            color: #713f26;
+            margin-bottom: 10px;
+        }
+
+        .section-subtitle {
+            color: #806451;
+            margin-bottom: 40px;
+        }
+
+        .product-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 25px;
+        }
+
+        .product-card {
+            background: white;
+            padding: 18px;
+            border-radius: 20px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.06);
+            transition: 0.3s;
+        }
+
+        .product-card:hover {
+            transform: translateY(-8px);
+        }
+
+        .product-card img {
+            width: 100%;
+            height: 230px;
+            object-fit: cover;
+            border-radius: 15px;
+        }
+
+        .product-card h3 {
+            margin: 15px 0 8px;
+            font-size: 22px;
+        }
+
+        .price {
+            color: #a0522d;
+            font-size: 20px;
+            font-weight: bold;
+            margin-bottom: 15px;
+        }
+
+        .product-card button {
+            width: 100%;
+        }
+
+        /* About */
+        .about {
+            padding: 80px 8%;
+            background: #f5e5d5;
+            text-align: center;
+        }
+
+        .about p {
+            max-width: 800px;
+            margin: 20px auto;
+            font-size: 18px;
+            line-height: 1.8;
+            color: #634b3a;
+        }
+
+        /* Contact */
+        .contact {
+            padding: 80px 8%;
+            text-align: center;
+        }
+
+        .contact p {
+            margin: 15px 0;
+            font-size: 18px;
+        }
+
+        /* Footer */
+        footer {
+            background: #713f26;
+            color: white;
+            text-align: center;
+            padding: 25px;
+        }
+
+        /* Responsive */
+        @media(max-width: 768px) {
+            header {
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            nav {
+                display: flex;
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 12px;
+            }
+
+            nav a {
+                margin: 0;
+            }
+
+            .hero-content h1 {
+                font-size: 42px;
+            }
+
+            .hero {
+                text-align: center;
+            }
+
+            .section-title {
+                font-size: 32px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Navbar -->
+    <header>
+        <div class="logo">🍰 Sweet Crumbs</div>
+
+        <nav>
+            <a href="#home">Home</a>
+            <a href="#products">Menu</a>
+            <a href="#about">About</a>
+            <a href="#contact">Contact</a>
+        </nav>
+
+        <div class="cart" onclick="showCart()">
+            🛒 Cart (<span id="cartCount">0</span>)
+        </div>
+    </header>
+
+    <!-- Hero -->
+    <section class="hero" id="home">
+
+        <div class="hero-content">
+            <h1>Freshly Baked<br>With Love ❤️</h1>
+
+            <p>
+                Delicious cakes, cookies and pastries.
+                Made fresh every day for your happiness.
+            </p>
+
+            <a href="#products" class="btn">Explore Our Menu</a>
+        </div>
+
+        <div class="hero-image">
+            <img
+                src="https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&w=900&q=80"
+                alt="Delicious bakery cake">
+        </div>
+
+    </section>
+
+    <!-- Products -->
+    <section class="products" id="products">
+
+        <h2 class="section-title">Our Delicious Menu</h2>
+        <p class="section-subtitle">
+            Taste the happiness in every bite!
+        </p>
+
+        <div class="product-container">
+
+            <div class="product-card">
+                <img
+                    src="https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&w=700&q=80"
+                    alt="Chocolate Cake">
+
+                <h3>Chocolate Cake</h3>
+                <p class="price">₹450</p>
+
+                <button class="btn" onclick="addToCart('Chocolate Cake', 450)">
+                    Add to Cart
+                </button>
+            </div>
+
+            <div class="product-card">
+                <img
+                    src="https://images.unsplash.com/photo-1555507036-ab1f4038808a?auto=format&fit=crop&w=700&q=80"
+                    alt="Croissant">
+
+                <h3>Butter Croissant</h3>
+                <p class="price">₹120</p>
+
+                <button class="btn" onclick="addToCart('Butter Croissant', 120)">
+                    Add to Cart
+                </button>
+            </div>
+
+            <div class="product-card">
+                <img
+                    src="https://images.unsplash.com/photo-1499636136210-6f4ee915583e?auto=format&fit=crop&w=700&q=80"
+                    alt="Cookies">
+
+                <h3>Chocolate Cookies</h3>
+                <p class="price">₹180</p>
+
+                <button class="btn" onclick="addToCart('Chocolate Cookies', 180)">
+                    Add to Cart
+                </button>
+            </div>
+
+            <div class="product-card">
+                <img
+                    src="https://images.unsplash.com/photo-1486427944299-d1955d23e34d?auto=format&fit=crop&w=700&q=80"
+                    alt="Cupcake">
+
+                <h3>Vanilla Cupcakes</h3>
+                <p class="price">₹100</p>
+
+                <button class="btn" onclick="addToCart('Vanilla Cupcakes', 100)">
+                    Add to Cart
+                </button>
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- About -->
+    <section class="about" id="about">
+
+        <h2 class="section-title">About Our Bakery</h2>
+
+        <p>
+            Welcome to Sweet Crumbs Bakery! We believe that every moment
+            deserves a little sweetness. Our bakers prepare delicious cakes,
+            pastries, cookies and breads using fresh ingredients and lots
+            of love. Our goal is to bring a smile to every customer.
+        </p>
+
+    </section>
+
+    <!-- Contact -->
+    <section class="contact" id="contact">
+
+        <h2 class="section-title">Contact Us</h2>
+
+        <p>📍 Bakery Street, India</p>
+        <p>📞 +91 98765 43210</p>
+        <p>📧 sweetcrumbs@example.com</p>
+
+        <a href="https://wa.me/919876543210" class="btn" target="_blank">
+            Order on WhatsApp
+        </a>
+
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>© 2026 Sweet Crumbs Bakery | Made with ❤️</p>
+    </footer>
+
+    <!-- JavaScript -->
+    <script>
+
+        let cart = [];
+        let cartCount = 0;
+        let totalAmount = 0;
+
+        function addToCart(name, price) {
+
+            cart.push({
+                name: name,
+                price: price
+            });
+
+            cartCount++;
+            totalAmount += price;
+
+            document.getElementById("cartCount").textContent = cartCount;
+
+            alert(name + " added to cart! 🛒");
+        }
+
+        function showCart() {
+
+            if (cart.length === 0) {
+                alert("Your cart is empty!");
+                return;
+            }
+
+            let message = "YOUR BAKERY CART\\n\\n";
+
+            cart.forEach(function(item, index) {
+                message += (index + 1) + ". " + item.name
+                    + " - ₹" + item.price + "\\n";
+            });
+
+            message += "\\nTotal Items: " + cartCount;
+            message += "\\nTotal Amount: ₹" + totalAmount;
+
+            alert(message);
+        }
+
+    </script>
+
+</body>
+</html>
